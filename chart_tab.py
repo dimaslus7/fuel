@@ -24,6 +24,7 @@ class ChartTab(QWidget):
             flt.addWidget(w)
         lay.addLayout(flt)
 
+        self._bars, self._rows = [], []
         self.figure = Figure(figsize=(6, 4))
         self.canvas = FigureCanvas(self.figure)
         lay.addWidget(self.canvas)
@@ -32,11 +33,14 @@ class ChartTab(QWidget):
         self.canvas.mpl_connect('motion_notify_event', self.on_move)
 
     def _reload_years(self):
+        selected = self.f_year.currentText()
         years = sorted({r.year for r in session.query(Trip).all()})
         self.f_year.clear()
         self.f_year.addItem('Все')
         for y in years:
             self.f_year.addItem(str(y))
+        if self.f_year.findText(selected) >= 0:
+            self.f_year.setCurrentText(selected)
 
     def draw(self):
         self._reload_years()
@@ -62,6 +66,7 @@ class ChartTab(QWidget):
             ax.set_title('Затраты на топливо')
             ax.grid(axis='y', alpha=0.3)
             self._bars, self._rows = bars, rows
+        self.figure.tight_layout()
         self.canvas.draw()
 
     def on_click(self, event):
