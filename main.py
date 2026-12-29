@@ -15,7 +15,7 @@ class MainWindow(QMainWindow):
         tabs.addTab(ChartTab(), 'Диаграмма')
         self.setCentralWidget(tabs)
 
-        self.name_label = QLabel("Разработчик: Репкин А.Ю.")
+        self.name_label = QLabel("Разработчик: Слюсарев Д.А.")
         self.name_label.setAlignment(Qt.AlignCenter)
         self.statusBar().addPermanentWidget(self.name_label)
 
